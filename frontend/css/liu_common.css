@@ -1,0 +1,354 @@
+/*
+ * 姓名：刘馨月 | 学号：24001011127 |
+ * 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：全站公共样式与首页样式
+ */
+
+:root {
+  --liu-bg: #050915;
+  --liu-text: #eef3ff;
+  --liu-text-dim: #9aa8c7;
+  --liu-accent: #6ee7ff;
+  --liu-accent-2: #a78bfa;
+  --liu-accent-3: #ff86c8;
+  --liu-card-bg: rgba(255, 255, 255, 0.045);
+  --liu-card-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 800px at 12% -12%, rgba(38, 61, 130, 0.55) 0%, transparent 55%),
+    radial-gradient(900px 700px at 88% -4%, rgba(83, 39, 120, 0.45) 0%, transparent 52%),
+    var(--liu-bg);
+  color: var(--liu-text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ========== 背景：canvas 粒子 + 极光光斑 ========== */
+.liu-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.liu-aurora {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.liu-aurora-a {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -80px;
+  background: rgba(110, 231, 255, 0.28);
+  animation: liuFloatA 16s ease-in-out infinite;
+}
+
+.liu-aurora-b {
+  width: 480px;
+  height: 480px;
+  right: -140px;
+  bottom: -160px;
+  background: rgba(167, 139, 250, 0.26);
+  animation: liuFloatB 20s ease-in-out infinite;
+}
+
+@keyframes liuFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(60px, 40px, 0); }
+}
+
+@keyframes liuFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-70px, -50px, 0); }
+}
+
+/* ========== 页面主体 ========== */
+.liu-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 84px 28px 48px;
+}
+
+/* 头部 */
+.liu-hero {
+  text-align: center;
+  animation: liuFadeUp 0.8s ease both;
+}
+
+.liu-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid rgba(110, 231, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(110, 231, 255, 0.08);
+  color: var(--liu-accent);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.liu-hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--liu-accent);
+  box-shadow: 0 0 12px var(--liu-accent);
+  animation: liuPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes liuPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.liu-hero-title {
+  margin-top: 22px;
+  font-size: clamp(38px, 7vw, 76px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  background: linear-gradient(100deg, #ffffff 8%, var(--liu-accent) 42%, var(--liu-accent-2) 72%, var(--liu-accent-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.liu-hero-sub {
+  max-width: 620px;
+  margin: 18px auto 0;
+  color: var(--liu-text-dim);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.liu-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+.liu-hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.liu-hero-meta-label {
+  color: var(--liu-text-dim);
+  font-size: 12px;
+}
+
+/* ========== 导航区 ========== */
+.liu-nav {
+  margin-top: 68px;
+  animation: liuFadeUp 0.8s 0.15s ease both;
+}
+
+.liu-nav-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.liu-nav-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.liu-nav-title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 17px;
+  margin-right: 10px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--liu-accent), var(--liu-accent-2));
+  vertical-align: -2px;
+}
+
+.liu-nav-count {
+  color: var(--liu-text-dim);
+  font-size: 13px;
+}
+
+.liu-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+/* 卡片 */
+.liu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 20px;
+  background: var(--liu-card-bg);
+  color: inherit;
+  text-decoration: none;
+  backdrop-filter: blur(14px);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.liu-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--liu-accent), var(--liu-accent-2), var(--liu-accent-3));
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.liu-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(110, 231, 255, 0.45);
+  box-shadow: 0 22px 48px -22px rgba(110, 231, 255, 0.55);
+}
+
+.liu-card:hover::before {
+  opacity: 1;
+}
+
+.liu-card-index {
+  position: absolute;
+  top: 12px;
+  right: 22px;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.055);
+  letter-spacing: 2px;
+  user-select: none;
+}
+
+.liu-card-title {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.liu-card-desc {
+  margin-top: 12px;
+  color: var(--liu-text-dim);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.liu-card-link {
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--liu-accent);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.liu-card-link-muted {
+  color: var(--liu-text-dim);
+}
+
+.liu-card-empty {
+  border-style: dashed;
+  opacity: 0.72;
+}
+
+.liu-card-empty:hover {
+  transform: none;
+  border-color: var(--liu-card-border);
+  box-shadow: none;
+}
+
+/* ========== 页脚 ========== */
+.liu-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 76px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--liu-text-dim);
+  font-size: 12.5px;
+}
+
+.liu-server-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.liu-server-state::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f0b429;
+}
+
+.liu-server-state-ok::before {
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+}
+
+@keyframes liuFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 640px) {
+  .liu-main {
+    padding: 56px 18px 36px;
+  }
+
+  .liu-nav {
+    margin-top: 48px;
+  }
+
+  .liu-hero-meta-item {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
