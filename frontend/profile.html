@@ -1,0 +1,134 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：个人中心，展示用户信息、我的收藏、浏览历史与管理后台入口
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 | 麦香面包房</title>
+  <link rel="stylesheet" href="./css/liu_common.css">
+  <link rel="stylesheet" href="./css/liu_icons.css">
+  <link rel="stylesheet" href="./css/liu_profile.css">
+</head>
+<body>
+  <canvas id="liuBgCanvas" class="liu-bg-canvas"></canvas>
+
+  <header class="liu-header" id="liuHeader">
+    <div class="liu-header-inner">
+      <a class="liu-logo" href="./index.html">
+        <span class="liu-logo-badge">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+        </span>
+        <span class="liu-logo-text">麦香面包房</span>
+      </a>
+      <nav class="liu-nav-links">
+        <a class="liu-nav-link" href="./index.html">首页</a>
+        <a class="liu-nav-link" href="./list.html">全部产品</a>
+        <a class="liu-nav-link" href="./about.html">烘焙课堂</a>
+        <a class="liu-nav-link" href="./search.html">搜索</a>
+        <a class="liu-nav-link" href="./profile.html">个人中心</a>
+      </nav>
+      <div class="liu-header-auth" id="liuHeaderAuth"></div>
+    </div>
+  </header>
+
+  <main class="liu-main">
+    <div class="liu-page-head">
+      <h1 class="liu-page-title">个人中心</h1>
+      <p class="liu-page-sub">管理你的账号信息、收藏面包与浏览足迹</p>
+    </div>
+
+    <div class="liu-profile-grid">
+      <aside class="liu-profile-side">
+        <section class="liu-card liu-profile-user">
+          <div class="liu-profile-avatar" id="liuProfileAvatar">麦</div>
+          <h2 class="liu-profile-name" id="liuProfileName">正在加载…</h2>
+          <p class="liu-profile-email" id="liuProfileEmail">-</p>
+          <span class="liu-profile-role" id="liuProfileRole">会员</span>
+          <ul class="liu-profile-meta">
+            <li><span>用户 ID</span><strong id="liuProfileId">-</strong></li>
+            <li><span>注册时间</span><strong id="liuProfileCreateTime">-</strong></li>
+            <li><span>收藏数量</span><strong id="liuProfileFavCount">0</strong></li>
+            <li><span>浏览记录</span><strong id="liuProfileHistoryCount">0</strong></li>
+          </ul>
+          <button class="liu-btn liu-btn-ghost liu-btn-block" id="liuProfileLogout" type="button">退出登录</button>
+        </section>
+
+        <a class="liu-admin-entry" href="./admin/index.html">
+          <span class="liu-admin-icon">
+            <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-menu"></use></svg>
+          </span>
+          <div>
+            <h3>管理后台</h3>
+            <p>后台首页地址：<code>/admin/index.html</code></p>
+          </div>
+          <span class="liu-admin-arrow">进入 →</span>
+        </a>
+      </aside>
+
+      <div class="liu-profile-main">
+        <section class="liu-card liu-profile-section">
+          <div class="liu-section-head">
+            <div>
+              <h2 class="liu-section-title">我的收藏</h2>
+              <p class="liu-section-sub">收藏的面包会保存在当前浏览器</p>
+            </div>
+            <span class="liu-profile-badge" id="liuFavBadge">0 件</span>
+          </div>
+          <div class="liu-product-grid" id="liuFavGrid">
+            <div class="liu-loading">正在加载收藏…</div>
+          </div>
+        </section>
+
+        <section class="liu-card liu-profile-section">
+          <div class="liu-section-head">
+            <div>
+              <h2 class="liu-section-title">浏览历史</h2>
+              <p class="liu-section-sub">最近浏览过的面包，方便你再次查看</p>
+            </div>
+            <span class="liu-profile-badge" id="liuHistoryBadge">0 条</span>
+          </div>
+          <div class="liu-history-list" id="liuHistoryList">
+            <div class="liu-loading">正在加载浏览历史…</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="liu-footer">
+    <div class="liu-footer-inner">
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">麦香面包房</h3>
+        <p class="liu-footer-text">每日现烤的手作面包房，坚持天然酵母低温慢发酵，把简单、安心、好吃的面包分享给每一个热爱生活的人。</p>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">帮助中心</h3>
+        <ul class="liu-footer-list">
+          <li><a href="./index.html">返回首页</a></li>
+          <li><a href="./list.html">全部产品</a></li>
+          <li><a href="./about.html">烘焙课堂</a></li>
+          <li><a href="./search.html">搜索面包</a></li>
+        </ul>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">联系方式</h3>
+        <ul class="liu-footer-list">
+          <li>门店地址：麦香街 12 号一层</li>
+          <li>订购电话：021-8888 6666</li>
+          <li>营业时间：每日 07:00 - 21:00</li>
+          <li>课程咨询：bake@maixiang.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="liu-footer-bottom">© 2026 麦香面包房 · 刘馨月 24001011127 · 课程设计作品</div>
+  </footer>
+
+  <script src="./js/liu_background.js"></script>
+  <script src="./js/liu_common.js"></script>
+  <script src="./js/liu_profile.js"></script>
+</body>
+</html>

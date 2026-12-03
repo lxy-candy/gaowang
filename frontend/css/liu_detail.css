@@ -1,0 +1,326 @@
+/*
+ * 姓名：刘馨月 | 学号：24001011127 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：产品详情页样式，大图信息、收藏按钮、相关推荐与 AI 配方弹窗
+ */
+
+.liu-detail {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 46px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.liu-detail-media {
+  position: sticky;
+  top: 100px;
+}
+
+.liu-detail-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 24px;
+  background: #f1e6d6;
+  box-shadow: 0 24px 50px -30px rgba(80, 50, 25, 0.65);
+}
+
+.liu-detail-img-wrap img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.liu-detail-new {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--liu-caramel);
+  color: #ffffff;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  animation: liuBreathe 1.8s ease-in-out infinite;
+}
+
+.liu-detail-crumb {
+  color: var(--liu-text-dim);
+  font-size: 13px;
+}
+
+.liu-detail-crumb a {
+  text-decoration: none;
+}
+
+.liu-detail-crumb a:hover {
+  color: var(--liu-caramel);
+}
+
+.liu-detail-name {
+  margin-top: 8px;
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 1px;
+}
+
+.liu-detail-price {
+  margin-top: 14px;
+  color: #C4632B;
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.liu-detail-price::before {
+  content: "￥";
+  margin-right: 3px;
+  font-size: 18px;
+}
+
+.liu-detail-params {
+  display: grid;
+  gap: 11px;
+  margin-top: 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 16px;
+  background: rgba(255, 253, 248, 0.82);
+}
+
+.liu-detail-param {
+  display: flex;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.liu-detail-param-label {
+  flex-shrink: 0;
+  width: 82px;
+  color: var(--liu-text-dim);
+}
+
+.liu-detail-param-value {
+  color: var(--liu-text);
+}
+
+.liu-detail-param-value a {
+  text-decoration: none;
+}
+
+.liu-detail-param-value a:hover {
+  color: var(--liu-caramel);
+}
+
+.liu-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.liu-detail-actions .liu-btn {
+  padding: 12px 22px;
+}
+
+.liu-favorite-btn.liu-favorite-active {
+  border-color: rgba(217, 142, 72, 0.65);
+  background: rgba(217, 142, 72, 0.12);
+  color: #B85E1F;
+}
+
+.liu-favorite-btn.liu-favorite-active .liu-icon {
+  fill: rgba(217, 142, 72, 0.3);
+}
+
+.liu-detail-desc {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px dashed rgba(139, 94, 60, 0.24);
+}
+
+.liu-detail-desc-title {
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.liu-detail-desc-text {
+  margin-top: 12px;
+  color: var(--liu-text-dim);
+  font-size: 14.5px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+/* ========== AI 弹窗 ========== */
+.liu-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(59, 42, 32, 0.58);
+}
+
+.liu-modal-mask.liu-show {
+  display: flex;
+}
+
+.liu-modal {
+  width: 660px;
+  max-width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  background: var(--liu-cream);
+  box-shadow: 0 30px 70px -24px rgba(40, 24, 14, 0.65);
+  animation: liuModalIn 0.3s ease;
+}
+
+@keyframes liuModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.liu-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 26px 18px;
+  border-bottom: 1px solid var(--liu-card-border);
+}
+
+.liu-modal-title {
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.liu-modal-sub {
+  margin-top: 4px;
+  color: var(--liu-text-dim);
+  font-size: 13px;
+}
+
+.liu-modal-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--liu-text-dim);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.liu-modal-close:hover {
+  border-color: var(--liu-caramel);
+  color: var(--liu-brown);
+}
+
+.liu-modal-body {
+  padding: 22px 26px 28px;
+}
+
+.liu-ai-product {
+  padding: 11px 15px;
+  border-radius: 12px;
+  background: rgba(217, 142, 72, 0.1);
+  color: var(--liu-brown);
+  font-size: 14px;
+}
+
+.liu-ai-field {
+  margin-top: 18px;
+}
+
+.liu-ai-textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.liu-ai-actions {
+  margin-top: 16px;
+}
+
+.liu-ai-loading {
+  margin-top: 16px;
+  padding: 12px 15px;
+  border-left: 3px solid var(--liu-caramel);
+  border-radius: 10px;
+  background: rgba(217, 142, 72, 0.1);
+  color: var(--liu-brown);
+  font-size: 13.5px;
+}
+
+.liu-ai-error {
+  margin-top: 16px;
+  padding: 12px 15px;
+  border-left: 3px solid #c0483b;
+  border-radius: 10px;
+  background: rgba(192, 72, 59, 0.09);
+  color: #a5342a;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.liu-ai-result {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.liu-ai-result-title {
+  color: var(--liu-brown);
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.liu-ai-result-text {
+  margin-top: 10px;
+  color: var(--liu-text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.liu-modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .liu-detail {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .liu-detail-media {
+    position: static;
+  }
+}

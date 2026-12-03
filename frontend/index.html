@@ -1,63 +1,212 @@
 <!--
   姓名：刘馨月 | 学号：24001011127 |
-  时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  说明：项目首页，canvas 粒子背景 + 页面导航
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：麦香面包房首页，banner 轮播、分类入口、新品热销、为你推荐、品牌故事
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>校园二手交易平台 | 刘馨月 24001011127</title>
+  <title>麦香面包房 | 每日现烤手作面包</title>
   <link rel="stylesheet" href="./css/liu_common.css">
+  <link rel="stylesheet" href="./css/liu_icons.css">
+  <link rel="stylesheet" href="./css/liu_home.css">
 </head>
 <body>
   <canvas id="liuBgCanvas" class="liu-bg-canvas"></canvas>
-  <div class="liu-aurora liu-aurora-a"></div>
-  <div class="liu-aurora liu-aurora-b"></div>
 
-  <main class="liu-main">
-    <header class="liu-hero">
-      <p class="liu-hero-tag"><span class="liu-hero-dot"></span>课程设计 · 自选项目</p>
-      <h1 class="liu-hero-title">校园二手交易平台</h1>
-      <p class="liu-hero-sub">让闲置物品在校园里重新流动，发布、检索、交易、评价一站式完成</p>
-      <ul class="liu-hero-meta">
-        <li class="liu-hero-meta-item"><span class="liu-hero-meta-label">姓名</span>刘馨月</li>
-        <li class="liu-hero-meta-item"><span class="liu-hero-meta-label">学号</span>24001011127</li>
-        <li class="liu-hero-meta-item"><span class="liu-hero-meta-label">项目类别</span>自选</li>
-      </ul>
-    </header>
+  <header class="liu-header" id="liuHeader">
+    <div class="liu-header-inner">
+      <a class="liu-logo" href="./index.html">
+        <span class="liu-logo-badge">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+        </span>
+        <span class="liu-logo-text">麦香面包房</span>
+      </a>
+      <nav class="liu-nav-links">
+        <a class="liu-nav-link" href="./index.html">首页</a>
+        <a class="liu-nav-link" href="./list.html">全部产品</a>
+        <a class="liu-nav-link" href="./about.html">烘焙课堂</a>
+        <a class="liu-nav-link" href="./search.html">搜索</a>
+        <a class="liu-nav-link" href="./profile.html">个人中心</a>
+      </nav>
+      <div class="liu-header-auth" id="liuHeaderAuth"></div>
+    </div>
+  </header>
 
-    <section class="liu-nav">
-      <div class="liu-nav-head">
-        <h2 class="liu-nav-title">页面导航</h2>
-        <span class="liu-nav-count" id="liuPageCount">共 1 个页面</span>
+  <main class="liu-main liu-home-main">
+    <section class="liu-banner" id="liuBanner" aria-label="首页轮播">
+      <div class="liu-banner-slide liu-active" style="background-image: url('./images/banner-1.jpg');">
+        <div class="liu-banner-content">
+          <p class="liu-banner-kicker">每日现烤 · 天然酵母慢发酵</p>
+          <h1 class="liu-banner-title">把清晨第一炉麦香<br>带到你的餐桌</h1>
+          <p class="liu-banner-desc">选用进口高筋面粉与天然酵母，低温慢发酵 18 小时，出炉即锁住柔软与麦香。</p>
+          <div class="liu-banner-actions">
+            <a class="liu-btn liu-btn-primary liu-btn-lg" href="./list.html">立即选购</a>
+            <a class="liu-btn liu-btn-ghost liu-btn-lg" href="./about.html">烘焙课堂</a>
+          </div>
+        </div>
+      </div>
+      <div class="liu-banner-slide" style="background-image: url('./images/banner-2.jpg');">
+        <div class="liu-banner-content">
+          <p class="liu-banner-kicker">欧包系列 · 低糖高纤</p>
+          <h1 class="liu-banner-title">慢发酵的麦香<br>越嚼越有回甘</h1>
+          <p class="liu-banner-desc">全麦、黑麦与坚果谷物搭配，少糖少油，适合注重健康与口感的你。</p>
+          <div class="liu-banner-actions">
+            <a class="liu-btn liu-btn-primary liu-btn-lg" href="./list.html">查看全部产品</a>
+            <a class="liu-btn liu-btn-ghost liu-btn-lg" href="./search.html">搜索面包</a>
+          </div>
+        </div>
+      </div>
+      <div class="liu-banner-slide" style="background-image: url('./images/banner-3.jpg');">
+        <div class="liu-banner-content">
+          <p class="liu-banner-kicker">新手友好 · 家庭烘焙</p>
+          <h1 class="liu-banner-title">从面粉到面包<br>手把手教你做好</h1>
+          <p class="liu-banner-desc">烘焙课堂整理了发酵、整形、烘烤的实用技巧，在家也能做出松软好面包。</p>
+          <div class="liu-banner-actions">
+            <a class="liu-btn liu-btn-primary liu-btn-lg" href="./about.html">去烘焙课堂</a>
+            <a class="liu-btn liu-btn-ghost liu-btn-lg" href="./list.html">选购原料面包</a>
+          </div>
+        </div>
       </div>
 
-      <div class="liu-nav-grid">
-        <!-- 已完成页面入口：新建页面后在此处追加超链接 -->
-        <a class="liu-card" href="./index.html">
-          <span class="liu-card-index">01</span>
-          <h3 class="liu-card-title">首页</h3>
-          <p class="liu-card-desc">项目介绍、个人信息与全站页面导航入口</p>
-          <span class="liu-card-link">进入页面 →</span>
-        </a>
+      <button class="liu-banner-arrow liu-banner-prev" id="liuBannerPrev" type="button" aria-label="上一张">‹</button>
+      <button class="liu-banner-arrow liu-banner-next" id="liuBannerNext" type="button" aria-label="下一张">›</button>
+      <div class="liu-banner-dots" id="liuBannerDots">
+        <button class="liu-banner-dot liu-active" type="button" data-index="0" aria-label="第 1 张"></button>
+        <button class="liu-banner-dot" type="button" data-index="1" aria-label="第 2 张"></button>
+        <button class="liu-banner-dot" type="button" data-index="2" aria-label="第 3 张"></button>
+      </div>
+    </section>
 
-        <div class="liu-card liu-card-empty">
-          <span class="liu-card-index">02</span>
-          <h3 class="liu-card-title">更多页面</h3>
-          <p class="liu-card-desc">商品列表、商品详情、发布商品、个人中心等页面开发完成后将在此生成入口</p>
-          <span class="liu-card-link liu-card-link-muted">开发中</span>
+    <section class="liu-home-feature">
+      <div class="liu-home-feature-item">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-clock"></use></svg>
+        <span>每日清晨现烤出炉</span>
+      </div>
+      <div class="liu-home-feature-item">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+        <span>天然酵母低温发酵</span>
+      </div>
+      <div class="liu-home-feature-item">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-star"></use></svg>
+        <span>少糖少油配方</span>
+      </div>
+      <div class="liu-home-feature-item">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-heart"></use></svg>
+        <span>手作温度与心意</span>
+      </div>
+    </section>
+
+    <section class="liu-section">
+      <div class="liu-section-head">
+        <div>
+          <h2 class="liu-section-title">分类选购</h2>
+          <p class="liu-section-sub">按口味与工艺找到你的心头好</p>
+        </div>
+        <a class="liu-section-more" href="./list.html">查看全部 →</a>
+      </div>
+      <div class="liu-cate-grid" id="liuCategoryGrid">
+        <div class="liu-loading">正在加载分类…</div>
+      </div>
+    </section>
+
+    <section class="liu-section">
+      <div class="liu-section-head">
+        <div>
+          <h2 class="liu-section-title">新品推荐</h2>
+          <p class="liu-section-sub">刚刚出炉的新品，值得第一时间尝鲜</p>
+        </div>
+        <a class="liu-section-more" href="./list.html">更多新品 →</a>
+      </div>
+      <div class="liu-product-grid" id="liuNewGrid">
+        <div class="liu-loading">正在加载新品…</div>
+      </div>
+    </section>
+
+    <section class="liu-section">
+      <div class="liu-section-head">
+        <div>
+          <h2 class="liu-section-title">热销人气</h2>
+          <p class="liu-section-sub">被大家反复回购的经典味道</p>
+        </div>
+        <a class="liu-section-more" href="./list.html">查看全部 →</a>
+      </div>
+      <div class="liu-product-grid" id="liuHotGrid">
+        <div class="liu-loading">正在加载热销产品…</div>
+      </div>
+    </section>
+
+    <section class="liu-recommend-panel">
+      <div class="liu-section">
+        <div class="liu-section-head">
+          <div>
+            <h2 class="liu-section-title">为你推荐</h2>
+            <p class="liu-section-sub">根据你的浏览与收藏习惯智能匹配</p>
+          </div>
+          <a class="liu-section-more" href="./profile.html">我的收藏 →</a>
+        </div>
+        <div class="liu-product-grid" id="liuRecommendGrid">
+          <div class="liu-loading">正在计算推荐…</div>
         </div>
       </div>
     </section>
 
-    <footer class="liu-footer">
-      <span>刘馨月 · 24001011127</span>
-      <span class="liu-server-state" id="liuServerState">正在连接后端服务…</span>
-    </footer>
+    <section class="liu-story">
+      <div class="liu-story-media">
+        <img src="./images/banner-2.jpg" alt="麦香面包房手作面包">
+        <div class="liu-story-badge">
+          <strong>18h</strong>
+          <span>低温慢发酵</span>
+        </div>
+      </div>
+      <div class="liu-story-content">
+        <p class="liu-story-tag">OUR STORY · 品牌故事</p>
+        <h2 class="liu-story-title">一间认真做面包的<br>社区面包房</h2>
+        <p class="liu-story-text">麦香面包房从一间小小的社区厨房开始，坚持每天手工揉面、天然酵母慢发酵。我们相信，好面包不需要复杂的添加，只需要好面粉、好时间与一点耐心。</p>
+        <p class="liu-story-text">从经典法棍到松软吐司，从碱水结到巧克力软欧，每一款都经过反复试烤，只为把刚出炉的麦香送到你的餐桌。</p>
+        <div class="liu-story-stats">
+          <div class="liu-story-stat"><strong>10+</strong><span>经典面包</span></div>
+          <div class="liu-story-stat"><strong>18h</strong><span>慢发酵时间</span></div>
+          <div class="liu-story-stat"><strong>100%</strong><span>手工制作</span></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script src="./js/liu_index.js"></script>
+  <footer class="liu-footer">
+    <div class="liu-footer-inner">
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">麦香面包房</h3>
+        <p class="liu-footer-text">每日现烤的手作面包房，坚持天然酵母低温慢发酵，把简单、安心、好吃的面包分享给每一个热爱生活的人。</p>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">帮助中心</h3>
+        <ul class="liu-footer-list">
+          <li><a href="./list.html">全部产品</a></li>
+          <li><a href="./about.html">烘焙课堂</a></li>
+          <li><a href="./search.html">搜索面包</a></li>
+          <li><a href="./profile.html">个人中心</a></li>
+          <li><a href="./admin/login.html">后台管理</a></li>
+        </ul>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">联系方式</h3>
+        <ul class="liu-footer-list">
+          <li>门店地址：麦香街 12 号一层</li>
+          <li>订购电话：021-8888 6666</li>
+          <li>营业时间：每日 07:00 - 21:00</li>
+          <li>课程咨询：bake@maixiang.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="liu-footer-bottom">© 2026 麦香面包房 · 刘馨月 24001011127 · 课程设计作品</div>
+  </footer>
+
+  <script src="./js/liu_background.js"></script>
+  <script src="./js/liu_common.js"></script>
+  <script src="./js/liu_recommend.js"></script>
+  <script src="./js/liu_home.js"></script>
 </body>
 </html>

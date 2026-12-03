@@ -1,0 +1,230 @@
+/*
+ * 姓名：刘馨月 | 学号：24001011127 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：数据库连接页样式，适配暖色烘焙风
+ */
+
+.liu-main-narrow {
+  max-width: 640px;
+  padding-top: 64px;
+}
+
+.liu-hero-compact {
+  margin-bottom: 30px;
+}
+
+.liu-hero-title-sm {
+  margin-top: 18px;
+  font-size: clamp(30px, 5vw, 44px);
+  letter-spacing: 1px;
+}
+
+.liu-hero-compact .liu-hero-sub {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* 表单卡片 */
+.liu-db-card {
+  padding: 30px;
+  border-radius: 20px;
+  animation: liuFadeUp 0.7s 0.1s ease both;
+}
+
+.liu-db-card:hover {
+  transform: none;
+}
+
+.liu-db-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.liu-db-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.liu-db-label {
+  color: var(--liu-brown-deep);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.liu-db-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 13px;
+  background: #ffffff;
+  color: var(--liu-text);
+  font-family: inherit;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.liu-db-input::placeholder {
+  color: #bdab9b;
+}
+
+.liu-db-input:focus {
+  border-color: var(--liu-caramel);
+  box-shadow: 0 0 0 3px rgba(217, 142, 72, 0.16);
+}
+
+.liu-db-password-wrap {
+  position: relative;
+}
+
+.liu-db-password-wrap .liu-db-input {
+  padding-right: 72px;
+}
+
+.liu-db-eye {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(217, 142, 72, 0.1);
+  color: var(--liu-brown);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+.liu-db-eye:hover {
+  background: rgba(217, 142, 72, 0.2);
+  color: var(--liu-caramel);
+}
+
+/* 按钮 */
+.liu-db-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.liu-db-submit {
+  flex: 1;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(120deg, var(--liu-brown), var(--liu-caramel));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.liu-db-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -14px rgba(139, 94, 60, 0.85);
+}
+
+.liu-db-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.liu-db-reset {
+  padding: 13px 20px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 13px;
+  background: transparent;
+  color: var(--liu-text-dim);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.liu-db-reset:hover {
+  border-color: rgba(217, 142, 72, 0.6);
+  color: var(--liu-brown);
+}
+
+/* 结果提示 */
+.liu-db-result {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border: 1px solid var(--liu-card-border);
+  border-left: 3px solid rgba(139, 94, 60, 0.3);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.liu-db-result-text {
+  color: var(--liu-text-dim);
+}
+
+.liu-db-result-title {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.liu-db-result-row {
+  display: flex;
+  gap: 12px;
+  color: var(--liu-text-dim);
+}
+
+.liu-db-result-label {
+  min-width: 74px;
+  color: var(--liu-text-dim);
+}
+
+.liu-db-result-success {
+  border-left-color: #4a8253;
+  background: rgba(74, 130, 83, 0.08);
+}
+
+.liu-db-result-success .liu-db-result-title {
+  color: #3f7549;
+}
+
+.liu-db-result-error {
+  border-left-color: #c0483b;
+  background: rgba(192, 72, 59, 0.08);
+}
+
+.liu-db-result-error .liu-db-result-title {
+  color: #a5342a;
+}
+
+.liu-db-result-loading {
+  border-left-color: var(--liu-caramel);
+  background: rgba(217, 142, 72, 0.08);
+}
+
+.liu-db-result-loading .liu-db-result-title {
+  color: var(--liu-brown);
+}
+
+@media (max-width: 640px) {
+  .liu-main-narrow {
+    padding-top: 48px;
+  }
+
+  .liu-db-card {
+    padding: 22px;
+  }
+
+  .liu-db-actions {
+    flex-direction: column;
+  }
+}

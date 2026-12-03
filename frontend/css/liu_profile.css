@@ -1,0 +1,281 @@
+/*
+ * 姓名：刘馨月 | 学号：24001011127 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：个人中心样式，用户信息、管理后台入口、收藏与浏览历史
+ */
+
+.liu-profile-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.liu-profile-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 98px;
+}
+
+.liu-profile-user {
+  padding: 30px 24px 24px;
+  text-align: center;
+}
+
+.liu-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--liu-brown), var(--liu-caramel));
+  color: #ffffff;
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 30px;
+  font-weight: 700;
+  box-shadow: 0 14px 26px -16px rgba(139, 94, 60, 0.9);
+}
+
+.liu-profile-name {
+  margin-top: 14px;
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.liu-profile-email {
+  margin-top: 4px;
+  color: var(--liu-text-dim);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.liu-profile-role {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(217, 142, 72, 0.14);
+  color: var(--liu-brown);
+  font-size: 12px;
+}
+
+.liu-profile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(139, 94, 60, 0.22);
+  list-style: none;
+  text-align: left;
+}
+
+.liu-profile-meta li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--liu-text-dim);
+  font-size: 13px;
+}
+
+.liu-profile-meta strong {
+  color: var(--liu-text);
+  font-weight: 600;
+}
+
+.liu-profile-user .liu-btn {
+  margin-top: 22px;
+}
+
+/* 管理后台入口 */
+.liu-admin-entry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid rgba(217, 142, 72, 0.4);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #F6E9D6, #FBF6EE);
+  color: var(--liu-text);
+  text-decoration: none;
+  box-shadow: var(--liu-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.liu-admin-entry:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 142, 72, 0.7);
+  box-shadow: 0 18px 32px -20px rgba(107, 69, 39, 0.7);
+}
+
+.liu-admin-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--liu-brown), var(--liu-caramel));
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.liu-admin-entry h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.liu-admin-entry p {
+  margin-top: 3px;
+  color: var(--liu-text-dim);
+  font-size: 12px;
+}
+
+.liu-admin-entry code {
+  color: var(--liu-brown);
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.liu-admin-arrow {
+  margin-left: auto;
+  color: var(--liu-brown);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* 主内容 */
+.liu-profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.liu-profile-section {
+  padding: 26px 26px 30px;
+}
+
+.liu-profile-section .liu-section-head {
+  margin-bottom: 20px;
+}
+
+.liu-profile-section .liu-section-title {
+  font-size: 24px;
+}
+
+.liu-profile-section .liu-product-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.liu-profile-badge {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(217, 142, 72, 0.12);
+  color: var(--liu-brown);
+  font-size: 12.5px;
+}
+
+.liu-profile-empty {
+  padding: 40px 20px;
+  border: 1px dashed rgba(139, 94, 60, 0.3);
+  border-radius: 14px;
+  color: var(--liu-text-dim);
+  text-align: center;
+  font-size: 13.5px;
+}
+
+/* 浏览历史列表 */
+.liu-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.liu-history-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--liu-text);
+  text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.liu-history-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(217, 142, 72, 0.5);
+  box-shadow: 0 14px 24px -20px rgba(107, 69, 39, 0.65);
+}
+
+.liu-history-thumb {
+  display: block;
+  flex-shrink: 0;
+  width: 74px;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f1e6d6;
+}
+
+.liu-history-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.liu-history-info {
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+
+.liu-history-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.liu-history-meta {
+  display: block;
+  margin-top: 3px;
+  color: var(--liu-text-dim);
+  font-size: 12.5px;
+}
+
+.liu-history-price {
+  flex-shrink: 0;
+  color: #C4632B;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.liu-history-price::before {
+  content: "￥";
+  font-size: 12px;
+}
+
+@media (max-width: 960px) {
+  .liu-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .liu-profile-side {
+    position: static;
+  }
+
+  .liu-profile-section .liu-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

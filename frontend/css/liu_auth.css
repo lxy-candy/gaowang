@@ -1,0 +1,150 @@
+/*
+ * 姓名：刘馨月 | 学号：24001011127 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：登录与注册页样式
+ */
+
+.liu-auth-main {
+  padding-top: 118px;
+}
+
+.liu-auth {
+  display: grid;
+  grid-template-columns: 0.95fr 1fr;
+  gap: 36px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.liu-auth-promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 520px;
+  padding: 40px;
+  overflow: hidden;
+  border-radius: 26px;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 26px 52px -32px rgba(80, 50, 25, 0.7);
+}
+
+.liu-auth-promo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(52, 34, 22, 0.15) 0%, rgba(52, 34, 22, 0.82) 100%);
+}
+
+.liu-auth-promo-content {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.liu-auth-promo-tag {
+  display: inline-block;
+  padding: 5px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+  letter-spacing: 1px;
+}
+
+.liu-auth-promo-title {
+  margin-top: 16px;
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.liu-auth-promo-text {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.liu-auth-card {
+  padding: 38px 38px 34px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 26px;
+  background: var(--liu-card-bg);
+  box-shadow: var(--liu-shadow);
+}
+
+.liu-auth-title {
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.liu-auth-sub {
+  margin-top: 7px;
+  color: var(--liu-text-dim);
+  font-size: 13.5px;
+}
+
+.liu-auth-form {
+  margin-top: 26px;
+}
+
+.liu-auth-extra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(139, 94, 60, 0.22);
+  color: var(--liu-text-dim);
+  font-size: 13px;
+}
+
+.liu-auth-extra a {
+  color: var(--liu-brown);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.liu-auth-extra a:hover {
+  color: var(--liu-caramel);
+}
+
+.liu-auth-agree {
+  margin-top: 14px;
+  color: var(--liu-text-dim);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.liu-auth-link-line {
+  display: none;
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+
+.liu-auth-link-line.liu-show {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .liu-auth {
+    grid-template-columns: 1fr;
+  }
+
+  .liu-auth-promo {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 560px) {
+  .liu-auth-card {
+    padding: 26px 22px;
+  }
+}

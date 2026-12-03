@@ -1,0 +1,98 @@
+/*
+ * 姓名：刘馨月 | 学号：24001011127 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：产品列表页样式，分类筛选、搜索框、结果统计与分页
+ */
+
+.liu-list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+  padding: 18px 22px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.86);
+  box-shadow: var(--liu-shadow);
+}
+
+.liu-cate-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.liu-cate-tab {
+  padding: 7px 15px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--liu-text);
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.liu-cate-tab:hover {
+  border-color: rgba(217, 142, 72, 0.55);
+  color: var(--liu-brown);
+  transform: translateY(-1px);
+}
+
+.liu-cate-tab.liu-active {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--liu-brown), var(--liu-caramel));
+  color: #ffffff;
+}
+
+.liu-cate-tab-count {
+  margin-left: 4px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.liu-list-search {
+  display: flex;
+  gap: 8px;
+  width: 350px;
+  max-width: 100%;
+}
+
+.liu-list-search .liu-input {
+  flex: 1;
+  padding: 10px 14px;
+}
+
+.liu-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.liu-list-count {
+  color: var(--liu-text-dim);
+  font-size: 13.5px;
+}
+
+.liu-list-count strong {
+  color: var(--liu-brown);
+  font-size: 15px;
+}
+
+.liu-list-tip {
+  color: var(--liu-text-dim);
+  font-size: 12.5px;
+}
+
+.liu-list-tip a {
+  text-decoration: none;
+}
+
+.liu-list-tip a:hover {
+  color: var(--liu-caramel);
+}

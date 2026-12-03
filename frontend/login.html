@@ -1,0 +1,111 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：登录页，正则校验用户名与密码，调用用户登录接口
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 | 麦香面包房</title>
+  <link rel="stylesheet" href="./css/liu_common.css">
+  <link rel="stylesheet" href="./css/liu_icons.css">
+  <link rel="stylesheet" href="./css/liu_auth.css">
+</head>
+<body>
+  <canvas id="liuBgCanvas" class="liu-bg-canvas"></canvas>
+
+  <header class="liu-header" id="liuHeader">
+    <div class="liu-header-inner">
+      <a class="liu-logo" href="./index.html">
+        <span class="liu-logo-badge">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+        </span>
+        <span class="liu-logo-text">麦香面包房</span>
+      </a>
+      <nav class="liu-nav-links">
+        <a class="liu-nav-link" href="./index.html">首页</a>
+        <a class="liu-nav-link" href="./list.html">全部产品</a>
+        <a class="liu-nav-link" href="./about.html">烘焙课堂</a>
+        <a class="liu-nav-link" href="./search.html">搜索</a>
+        <a class="liu-nav-link" href="./profile.html">个人中心</a>
+      </nav>
+      <div class="liu-header-auth" id="liuHeaderAuth"></div>
+    </div>
+  </header>
+
+  <main class="liu-main liu-auth-main">
+    <div class="liu-auth">
+      <aside class="liu-auth-promo" style="background-image: url('./images/banner-1.jpg');">
+        <div class="liu-auth-promo-content">
+          <span class="liu-auth-promo-tag">MEMBER · 会员中心</span>
+          <h1 class="liu-auth-promo-title">登录麦香会员<br>收藏你喜欢的面包</h1>
+          <p class="liu-auth-promo-text">登录后可同步收藏、查看浏览历史，并获得更贴合口味的面包推荐。</p>
+        </div>
+      </aside>
+
+      <section class="liu-auth-card">
+        <h2 class="liu-auth-title">欢迎回来</h2>
+        <p class="liu-auth-sub">请输入账号密码登录麦香面包房</p>
+
+        <form class="liu-form liu-auth-form" id="liuLoginForm" novalidate>
+          <div class="liu-field">
+            <label class="liu-label" for="liuLoginUsername">用户名</label>
+            <input class="liu-input" id="liuLoginUsername" name="username" type="text" placeholder="3-20 位字母、数字或下划线" autocomplete="username">
+            <span class="liu-field-error" id="liuLoginUsernameError"></span>
+          </div>
+
+          <div class="liu-field">
+            <label class="liu-label" for="liuLoginPassword">密码</label>
+            <input class="liu-input" id="liuLoginPassword" name="password" type="password" placeholder="请输入不少于 6 位的密码" autocomplete="current-password">
+            <span class="liu-field-error" id="liuLoginPasswordError"></span>
+          </div>
+
+          <p class="liu-form-msg" id="liuLoginMsg"></p>
+
+          <button class="liu-btn liu-btn-primary liu-btn-block liu-btn-lg" id="liuLoginSubmit" type="submit">登录</button>
+        </form>
+
+        <div class="liu-auth-extra">
+          <span>还没有账号？</span>
+          <a href="./register.html">立即注册 →</a>
+        </div>
+        <p class="liu-auth-agree">使用管理员账号登录后，可在个人中心进入管理后台。</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="liu-footer">
+    <div class="liu-footer-inner">
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">麦香面包房</h3>
+        <p class="liu-footer-text">每日现烤的手作面包房，坚持天然酵母低温慢发酵，把简单、安心、好吃的面包分享给每一个热爱生活的人。</p>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">帮助中心</h3>
+        <ul class="liu-footer-list">
+          <li><a href="./index.html">返回首页</a></li>
+          <li><a href="./list.html">全部产品</a></li>
+          <li><a href="./about.html">烘焙课堂</a></li>
+          <li><a href="./search.html">搜索面包</a></li>
+        </ul>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">联系方式</h3>
+        <ul class="liu-footer-list">
+          <li>门店地址：麦香街 12 号一层</li>
+          <li>订购电话：021-8888 6666</li>
+          <li>营业时间：每日 07:00 - 21:00</li>
+          <li>课程咨询：bake@maixiang.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="liu-footer-bottom">© 2026 麦香面包房 · 刘馨月 24001011127 · 课程设计作品</div>
+  </footer>
+
+  <script src="./js/liu_background.js"></script>
+  <script src="./js/liu_common.js"></script>
+  <script src="./js/liu_login.js"></script>
+</body>
+</html>

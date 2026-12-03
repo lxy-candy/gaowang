@@ -1,0 +1,123 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：注册页，校验用户名、密码、确认密码与邮箱，调用用户注册接口
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 | 麦香面包房</title>
+  <link rel="stylesheet" href="./css/liu_common.css">
+  <link rel="stylesheet" href="./css/liu_icons.css">
+  <link rel="stylesheet" href="./css/liu_auth.css">
+</head>
+<body>
+  <canvas id="liuBgCanvas" class="liu-bg-canvas"></canvas>
+
+  <header class="liu-header" id="liuHeader">
+    <div class="liu-header-inner">
+      <a class="liu-logo" href="./index.html">
+        <span class="liu-logo-badge">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+        </span>
+        <span class="liu-logo-text">麦香面包房</span>
+      </a>
+      <nav class="liu-nav-links">
+        <a class="liu-nav-link" href="./index.html">首页</a>
+        <a class="liu-nav-link" href="./list.html">全部产品</a>
+        <a class="liu-nav-link" href="./about.html">烘焙课堂</a>
+        <a class="liu-nav-link" href="./search.html">搜索</a>
+        <a class="liu-nav-link" href="./profile.html">个人中心</a>
+      </nav>
+      <div class="liu-header-auth" id="liuHeaderAuth"></div>
+    </div>
+  </header>
+
+  <main class="liu-main liu-auth-main">
+    <div class="liu-auth">
+      <aside class="liu-auth-promo" style="background-image: url('./images/banner-3.jpg');">
+        <div class="liu-auth-promo-content">
+          <span class="liu-auth-promo-tag">JOIN US · 新会员</span>
+          <h1 class="liu-auth-promo-title">加入麦香面包房<br>开启你的烘焙日常</h1>
+          <p class="liu-auth-promo-text">注册会员即可收藏面包、记录浏览足迹，还能使用 AI 烘焙配方助手。</p>
+        </div>
+      </aside>
+
+      <section class="liu-auth-card">
+        <h2 class="liu-auth-title">创建账号</h2>
+        <p class="liu-auth-sub">填写以下信息，加入麦香面包房</p>
+
+        <form class="liu-form liu-auth-form" id="liuRegisterForm" novalidate>
+          <div class="liu-field">
+            <label class="liu-label" for="liuRegUsername">用户名</label>
+            <input class="liu-input" id="liuRegUsername" name="username" type="text" placeholder="3-20 位字母、数字或下划线" autocomplete="username">
+            <span class="liu-field-error" id="liuRegUsernameError"></span>
+          </div>
+
+          <div class="liu-field">
+            <label class="liu-label" for="liuRegPassword">密码</label>
+            <input class="liu-input" id="liuRegPassword" name="password" type="password" placeholder="不少于 6 位" autocomplete="new-password">
+            <span class="liu-field-error" id="liuRegPasswordError"></span>
+          </div>
+
+          <div class="liu-field">
+            <label class="liu-label" for="liuRegConfirm">确认密码</label>
+            <input class="liu-input" id="liuRegConfirm" name="confirm" type="password" placeholder="请再次输入密码" autocomplete="new-password">
+            <span class="liu-field-error" id="liuRegConfirmError"></span>
+          </div>
+
+          <div class="liu-field">
+            <label class="liu-label" for="liuRegEmail">邮箱</label>
+            <input class="liu-input" id="liuRegEmail" name="email" type="email" placeholder="例如：name@example.com" autocomplete="email">
+            <span class="liu-field-error" id="liuRegEmailError"></span>
+          </div>
+
+          <p class="liu-form-msg" id="liuRegMsg"></p>
+
+          <button class="liu-btn liu-btn-primary liu-btn-block liu-btn-lg" id="liuRegSubmit" type="submit">注册</button>
+        </form>
+
+        <div class="liu-auth-extra">
+          <span>已有账号？</span>
+          <a href="./login.html">返回登录 →</a>
+        </div>
+        <p class="liu-auth-link-line" id="liuRegLoginLine"><a href="./login.html">注册成功，点击前往登录 →</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="liu-footer">
+    <div class="liu-footer-inner">
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">麦香面包房</h3>
+        <p class="liu-footer-text">每日现烤的手作面包房，坚持天然酵母低温慢发酵，把简单、安心、好吃的面包分享给每一个热爱生活的人。</p>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">帮助中心</h3>
+        <ul class="liu-footer-list">
+          <li><a href="./index.html">返回首页</a></li>
+          <li><a href="./list.html">全部产品</a></li>
+          <li><a href="./about.html">烘焙课堂</a></li>
+          <li><a href="./search.html">搜索面包</a></li>
+        </ul>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">联系方式</h3>
+        <ul class="liu-footer-list">
+          <li>门店地址：麦香街 12 号一层</li>
+          <li>订购电话：021-8888 6666</li>
+          <li>营业时间：每日 07:00 - 21:00</li>
+          <li>课程咨询：bake@maixiang.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="liu-footer-bottom">© 2026 麦香面包房 · 刘馨月 24001011127 · 课程设计作品</div>
+  </footer>
+
+  <script src="./js/liu_background.js"></script>
+  <script src="./js/liu_common.js"></script>
+  <script src="./js/liu_register.js"></script>
+</body>
+</html>

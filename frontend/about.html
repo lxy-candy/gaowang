@@ -1,0 +1,190 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：烘焙课堂页，品牌介绍与烘焙知识 tab 选项卡
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>烘焙课堂 | 麦香面包房</title>
+  <link rel="stylesheet" href="./css/liu_common.css">
+  <link rel="stylesheet" href="./css/liu_icons.css">
+  <link rel="stylesheet" href="./css/liu_about.css">
+</head>
+<body>
+  <canvas id="liuBgCanvas" class="liu-bg-canvas"></canvas>
+
+  <header class="liu-header" id="liuHeader">
+    <div class="liu-header-inner">
+      <a class="liu-logo" href="./index.html">
+        <span class="liu-logo-badge">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+        </span>
+        <span class="liu-logo-text">麦香面包房</span>
+      </a>
+      <nav class="liu-nav-links">
+        <a class="liu-nav-link" href="./index.html">首页</a>
+        <a class="liu-nav-link" href="./list.html">全部产品</a>
+        <a class="liu-nav-link" href="./about.html">烘焙课堂</a>
+        <a class="liu-nav-link" href="./search.html">搜索</a>
+        <a class="liu-nav-link" href="./profile.html">个人中心</a>
+      </nav>
+      <div class="liu-header-auth" id="liuHeaderAuth"></div>
+    </div>
+  </header>
+
+  <main class="liu-main">
+    <section class="liu-about-hero">
+      <div class="liu-about-content">
+        <p class="liu-about-tag">BAKING CLASS · 烘焙课堂</p>
+        <h1 class="liu-about-title">把面包房里的<br>温度带回家</h1>
+        <p class="liu-about-text">麦香面包房不只卖面包，也愿意分享做面包的经验。我们把日常烘焙中的面粉选择、发酵判断、烤箱温度与保存复热方法整理成简单好懂的课堂内容，希望你在家也能烤出让自己满意的面包。</p>
+        <p class="liu-about-text">无论你是第一次揉面的新手，还是已经能稳定做出吐司的烘焙爱好者，都可以从下面的知识分类中找到适合你的内容。</p>
+        <div class="liu-about-stats">
+          <div class="liu-about-stat"><strong>10+</strong><span>面包品类</span></div>
+          <div class="liu-about-stat"><strong>18h</strong><span>低温发酵</span></div>
+          <div class="liu-about-stat"><strong>4</strong><span>知识分类</span></div>
+        </div>
+      </div>
+      <div class="liu-about-media">
+        <img src="./images/banner-3.jpg" alt="麦香面包房烘焙课堂">
+      </div>
+    </section>
+
+    <section class="liu-tabs">
+      <div class="liu-section-head">
+        <div>
+          <h2 class="liu-section-title">烘焙知识</h2>
+          <p class="liu-section-sub">点击分类切换内容，从基础到进阶循序渐进</p>
+        </div>
+        <a class="liu-section-more" href="./list.html">选一款面包练手 →</a>
+      </div>
+
+      <div class="liu-tab-nav" role="tablist" aria-label="烘焙知识分类">
+        <button class="liu-tab-btn liu-active" type="button" role="tab" data-tab="liu-tab-basic" aria-selected="true">面包基础</button>
+        <button class="liu-tab-btn" type="button" role="tab" data-tab="liu-tab-ferment" aria-selected="false">发酵技巧</button>
+        <button class="liu-tab-btn" type="button" role="tab" data-tab="liu-tab-bake" aria-selected="false">烘烤温度</button>
+        <button class="liu-tab-btn" type="button" role="tab" data-tab="liu-tab-save" aria-selected="false">保存与复热</button>
+      </div>
+
+      <div class="liu-tab-panel liu-active" id="liu-tab-basic" role="tabpanel">
+        <article class="liu-tab-card">
+          <h3><svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-bread"></use></svg>面粉与筋度</h3>
+          <p>高筋面粉蛋白质含量高，适合需要强支撑的吐司与欧包；中筋面粉更适合贝果、司康等口感扎实的面点。</p>
+          <ul>
+            <li>吐司、软欧：优先选择蛋白质 12% 以上的高筋面粉</li>
+            <li>法棍、乡村欧包：可用高筋面粉搭配少量全麦粉</li>
+            <li>面粉开封后密封防潮，避免受潮结块</li>
+          </ul>
+        </article>
+        <article class="liu-tab-card">
+          <h3><svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-star"></use></svg>水、盐与酵母</h3>
+          <p>水决定面团的软硬与延展性，盐能增强筋度并调节发酵，酵母则负责让面团膨胀并产生风味。</p>
+          <ul>
+            <li>新手建议先按配方称量，不要随意加水</li>
+            <li>盐与酵母分开投放，避免高浓度盐抑制酵母活性</li>
+            <li>干酵母使用前可用温水化开，水温不超过 40℃</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="liu-tab-panel" id="liu-tab-ferment" role="tabpanel">
+        <article class="liu-tab-card">
+          <h3><svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-clock"></use></svg>判断一发是否到位</h3>
+          <p>一发（基础发酵）通常放在 26℃-28℃ 环境，面团膨胀到原来的 2 倍左右，用手指蘸粉戳洞不回缩即可。</p>
+          <ul>
+            <li>回缩明显：发酵不足，继续等待 10-15 分钟</li>
+            <li>戳洞后塌陷：发酵过度，需尽快排气整形</li>
+            <li>夏天可缩短时间，冬天可放入烤箱并放一杯热水</li>
+          </ul>
+        </article>
+        <article class="liu-tab-card">
+          <h3><svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-heart"></use></svg>冷藏慢发酵</h3>
+          <p>把面团放入冰箱冷藏 12-18 小时，可以延缓发酵速度，让麦香与乳酸风味更充分，也更容易安排时间。</p>
+          <ul>
+            <li>冷藏前先完成一次基础发酵并排气</li>
+            <li>冰箱温度建议 4℃ 左右，面团需密封防干</li>
+            <li>取出后回温 20 分钟再整形，避免面团过冷</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="liu-tab-panel" id="liu-tab-bake" role="tabpanel">
+        <article class="liu-tab-card">
+          <h3><svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-star"></use></svg>家庭烤箱预热</h3>
+          <p>烤箱必须充分预热，通常需要 15-20 分钟。面团入炉时温度稳定，才能获得良好的膨胀与上色。</p>
+          <ul>
+            <li>使用烤箱温度计校准实际温度</li>
+            <li>欧包可提前放入烤盘或石板一起预热</li>
+            <li>入炉前喷水或制造蒸汽，有助于形成脆壳</li>
+          </ul>
+        </article>
+        <article class="liu-tab-card">
+          <h3><svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-clock"></use></svg>常见面包温度参考</h3>
+          <p>不同面包的体积与含糖量不同，温度和时间需要灵活调整。</p>
+          <ul>
+            <li>法棍、欧包：220℃-230℃，约 20-25 分钟</li>
+            <li>吐司、软欧：180℃-190℃，约 30-35 分钟</li>
+            <li>可颂、碱水结：190℃-200℃，约 15-18 分钟</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="liu-tab-panel" id="liu-tab-save" role="tabpanel">
+        <article class="liu-tab-card">
+          <h3><svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-heart"></use></svg>常温保存</h3>
+          <p>无馅料的硬欧包可放在纸袋中常温保存 2-3 天；吐司与软欧建议切片后密封，避免风干。</p>
+          <ul>
+            <li>不要趁热密封，需完全放凉后再装袋</li>
+            <li>避免冷藏保存，冷藏会加速淀粉老化</li>
+            <li>含奶油、肉类的面包应尽快食用</li>
+          </ul>
+        </article>
+        <article class="liu-tab-card">
+          <h3><svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-clock"></use></svg>冷冻与复热</h3>
+          <p>面包切片后密封冷冻可保存约 1 个月。食用时无需解冻，直接复热即可恢复柔软。</p>
+          <ul>
+            <li>烤箱 180℃ 复热 5-8 分钟，表面可喷少量水</li>
+            <li>吐司可用多士炉或平底锅小火烘烤</li>
+            <li>复热后放凉 2 分钟再切片，口感更佳</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="liu-footer">
+    <div class="liu-footer-inner">
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">麦香面包房</h3>
+        <p class="liu-footer-text">每日现烤的手作面包房，坚持天然酵母低温慢发酵，把简单、安心、好吃的面包分享给每一个热爱生活的人。</p>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">帮助中心</h3>
+        <ul class="liu-footer-list">
+          <li><a href="./index.html">返回首页</a></li>
+          <li><a href="./list.html">全部产品</a></li>
+          <li><a href="./search.html">搜索面包</a></li>
+          <li><a href="./profile.html">个人中心</a></li>
+        </ul>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">联系方式</h3>
+        <ul class="liu-footer-list">
+          <li>门店地址：麦香街 12 号一层</li>
+          <li>订购电话：021-8888 6666</li>
+          <li>营业时间：每日 07:00 - 21:00</li>
+          <li>课程咨询：bake@maixiang.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="liu-footer-bottom">© 2026 麦香面包房 · 刘馨月 24001011127 · 课程设计作品</div>
+  </footer>
+
+  <script src="./js/liu_background.js"></script>
+  <script src="./js/liu_common.js"></script>
+  <script src="./js/liu_about.js"></script>
+</body>
+</html>

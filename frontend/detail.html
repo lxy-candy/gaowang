@@ -1,0 +1,165 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：产品详情页，展示大图、价格、原料、烘烤参数，支持收藏、浏览历史与 AI 配方助手
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品详情 | 麦香面包房</title>
+  <link rel="stylesheet" href="./css/liu_common.css">
+  <link rel="stylesheet" href="./css/liu_icons.css">
+  <link rel="stylesheet" href="./css/liu_detail.css">
+</head>
+<body>
+  <canvas id="liuBgCanvas" class="liu-bg-canvas"></canvas>
+
+  <header class="liu-header" id="liuHeader">
+    <div class="liu-header-inner">
+      <a class="liu-logo" href="./index.html">
+        <span class="liu-logo-badge">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+        </span>
+        <span class="liu-logo-text">麦香面包房</span>
+      </a>
+      <nav class="liu-nav-links">
+        <a class="liu-nav-link" href="./index.html">首页</a>
+        <a class="liu-nav-link" href="./list.html">全部产品</a>
+        <a class="liu-nav-link" href="./about.html">烘焙课堂</a>
+        <a class="liu-nav-link" href="./search.html">搜索</a>
+        <a class="liu-nav-link" href="./profile.html">个人中心</a>
+      </nav>
+      <div class="liu-header-auth" id="liuHeaderAuth"></div>
+    </div>
+  </header>
+
+  <main class="liu-main">
+    <a class="liu-back" href="./list.html">← 返回产品列表</a>
+
+    <div class="liu-loading" id="liuDetailLoading">正在加载产品详情…</div>
+
+    <section class="liu-detail" id="liuDetail" hidden>
+      <div class="liu-detail-media">
+        <div class="liu-detail-img-wrap">
+          <img id="liuDetailImg" src="./images/product-1.jpg" alt="产品图片">
+          <span class="liu-detail-new" id="liuDetailNew" hidden>新品</span>
+        </div>
+      </div>
+
+      <div class="liu-detail-info">
+        <p class="liu-detail-crumb" id="liuDetailCrumb">分类</p>
+        <h1 class="liu-detail-name" id="liuDetailName">产品名称</h1>
+        <div class="liu-detail-price" id="liuDetailPrice">0.00</div>
+
+        <div class="liu-detail-params">
+          <div class="liu-detail-param">
+            <span class="liu-detail-param-label">产品分类</span>
+            <span class="liu-detail-param-value"><a id="liuDetailCategoryLink" href="./list.html">未分类</a></span>
+          </div>
+          <div class="liu-detail-param">
+            <span class="liu-detail-param-label">主要原料</span>
+            <span class="liu-detail-param-value" id="liuDetailMaterial">-</span>
+          </div>
+          <div class="liu-detail-param">
+            <span class="liu-detail-param-label">烘烤参数</span>
+            <span class="liu-detail-param-value" id="liuDetailBakeTemp">-</span>
+          </div>
+          <div class="liu-detail-param">
+            <span class="liu-detail-param-label">上架时间</span>
+            <span class="liu-detail-param-value" id="liuDetailCreateTime">-</span>
+          </div>
+        </div>
+
+        <div class="liu-detail-actions">
+          <button class="liu-btn liu-btn-soft liu-favorite-btn" id="liuFavoriteBtn" type="button" aria-pressed="false">
+            <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-heart"></use></svg>
+            <span id="liuFavoriteText">收藏</span>
+          </button>
+          <button class="liu-btn liu-btn-primary" id="liuAiBtn" type="button">🧑‍🍳 AI 生成家庭烘焙配方</button>
+        </div>
+
+        <div class="liu-detail-desc">
+          <h2 class="liu-detail-desc-title">产品描述</h2>
+          <p class="liu-detail-desc-text" id="liuDetailDescription">-</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="liu-section" id="liuRelatedSection" hidden>
+      <div class="liu-section-head">
+        <div>
+          <h2 class="liu-section-title">相关推荐</h2>
+          <p class="liu-section-sub">根据你的浏览与收藏，为你挑选相近口味</p>
+        </div>
+        <a class="liu-section-more" href="./list.html">查看全部 →</a>
+      </div>
+      <div class="liu-product-grid" id="liuRelatedGrid">
+        <div class="liu-loading">正在加载推荐…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="liu-footer">
+    <div class="liu-footer-inner">
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">麦香面包房</h3>
+        <p class="liu-footer-text">每日现烤的手作面包房，坚持天然酵母低温慢发酵，把简单、安心、好吃的面包分享给每一个热爱生活的人。</p>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">帮助中心</h3>
+        <ul class="liu-footer-list">
+          <li><a href="./index.html">返回首页</a></li>
+          <li><a href="./list.html">全部产品</a></li>
+          <li><a href="./about.html">烘焙课堂</a></li>
+          <li><a href="./profile.html">个人中心</a></li>
+        </ul>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">联系方式</h3>
+        <ul class="liu-footer-list">
+          <li>门店地址：麦香街 12 号一层</li>
+          <li>订购电话：021-8888 6666</li>
+          <li>营业时间：每日 07:00 - 21:00</li>
+          <li>课程咨询：bake@maixiang.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="liu-footer-bottom">© 2026 麦香面包房 · 刘馨月 24001011127 · 课程设计作品</div>
+  </footer>
+
+  <div class="liu-modal-mask" id="liuAiModal">
+    <div class="liu-modal" role="dialog" aria-modal="true" aria-labelledby="liuAiModalTitle">
+      <div class="liu-modal-head">
+        <div>
+          <h3 class="liu-modal-title" id="liuAiModalTitle">AI 烘焙配方助手</h3>
+          <p class="liu-modal-sub">根据当前面包，生成适合家庭烤箱的操作配方</p>
+        </div>
+        <button class="liu-modal-close" id="liuAiClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="liu-modal-body">
+        <p class="liu-ai-product">当前面包：<strong id="liuAiProductName">-</strong></p>
+        <div class="liu-ai-field">
+          <label class="liu-label" for="liuAiQuestion">补充提问（可选）</label>
+          <textarea class="liu-input liu-ai-textarea" id="liuAiQuestion" placeholder="例如：没有黄油可以用什么替代？家庭烤箱温度怎么调整？"></textarea>
+        </div>
+        <div class="liu-ai-actions">
+          <button class="liu-btn liu-btn-primary liu-btn-block" id="liuAiGenerate" type="button">生成配方</button>
+        </div>
+        <p class="liu-ai-loading" id="liuAiLoading" hidden>正在为你生成家庭烘焙配方，请稍候…</p>
+        <p class="liu-ai-error" id="liuAiError" hidden></p>
+        <div class="liu-ai-result" id="liuAiResultBox" hidden>
+          <h4 class="liu-ai-result-title">家庭烘焙配方</h4>
+          <div class="liu-ai-result-text" id="liuAiResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/liu_background.js"></script>
+  <script src="./js/liu_common.js"></script>
+  <script src="./js/liu_recommend.js"></script>
+  <script src="./js/liu_detail.js"></script>
+</body>
+</html>

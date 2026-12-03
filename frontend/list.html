@@ -1,0 +1,98 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：产品列表页，分类筛选、关键词搜索、分页展示
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部产品 | 麦香面包房</title>
+  <link rel="stylesheet" href="./css/liu_common.css">
+  <link rel="stylesheet" href="./css/liu_icons.css">
+  <link rel="stylesheet" href="./css/liu_list.css">
+</head>
+<body>
+  <canvas id="liuBgCanvas" class="liu-bg-canvas"></canvas>
+
+  <header class="liu-header" id="liuHeader">
+    <div class="liu-header-inner">
+      <a class="liu-logo" href="./index.html">
+        <span class="liu-logo-badge">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+        </span>
+        <span class="liu-logo-text">麦香面包房</span>
+      </a>
+      <nav class="liu-nav-links">
+        <a class="liu-nav-link" href="./index.html">首页</a>
+        <a class="liu-nav-link" href="./list.html">全部产品</a>
+        <a class="liu-nav-link" href="./about.html">烘焙课堂</a>
+        <a class="liu-nav-link" href="./search.html">搜索</a>
+        <a class="liu-nav-link" href="./profile.html">个人中心</a>
+      </nav>
+      <div class="liu-header-auth" id="liuHeaderAuth"></div>
+    </div>
+  </header>
+
+  <main class="liu-main">
+    <div class="liu-page-head">
+      <h1 class="liu-page-title">全部产品</h1>
+      <p class="liu-page-sub">从经典法棍到柔软吐司，挑一款今日份的麦香</p>
+    </div>
+
+    <section class="liu-list-toolbar">
+      <div class="liu-cate-tabs" id="liuCateTabs">
+        <div class="liu-loading">正在加载分类…</div>
+      </div>
+      <form class="liu-list-search" id="liuListSearchForm">
+        <input class="liu-input" id="liuListKeyword" type="text" placeholder="搜索面包名称或原料" autocomplete="off">
+        <button class="liu-btn liu-btn-primary" type="submit">搜索</button>
+      </form>
+    </section>
+
+    <div class="liu-list-head">
+      <span class="liu-list-count" id="liuListCount">共 0 件产品</span>
+      <span class="liu-list-tip">想按关键词查找？<a href="./search.html">前往搜索页 →</a></span>
+    </div>
+
+    <div class="liu-product-grid" id="liuProductGrid">
+      <div class="liu-loading">正在加载产品…</div>
+    </div>
+
+    <div class="liu-pager" id="liuPager"></div>
+  </main>
+
+  <footer class="liu-footer">
+    <div class="liu-footer-inner">
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">麦香面包房</h3>
+        <p class="liu-footer-text">每日现烤的手作面包房，坚持天然酵母低温慢发酵，把简单、安心、好吃的面包分享给每一个热爱生活的人。</p>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">帮助中心</h3>
+        <ul class="liu-footer-list">
+          <li><a href="./index.html">返回首页</a></li>
+          <li><a href="./about.html">烘焙课堂</a></li>
+          <li><a href="./search.html">搜索面包</a></li>
+          <li><a href="./profile.html">个人中心</a></li>
+        </ul>
+      </div>
+      <div class="liu-footer-col">
+        <h3 class="liu-footer-title">联系方式</h3>
+        <ul class="liu-footer-list">
+          <li>门店地址：麦香街 12 号一层</li>
+          <li>订购电话：021-8888 6666</li>
+          <li>营业时间：每日 07:00 - 21:00</li>
+          <li>课程咨询：bake@maixiang.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="liu-footer-bottom">© 2026 麦香面包房 · 刘馨月 24001011127 · 课程设计作品</div>
+  </footer>
+
+  <script src="./js/liu_background.js"></script>
+  <script src="./js/liu_common.js"></script>
+  <script src="./js/liu_list.js"></script>
+</body>
+</html>

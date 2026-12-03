@@ -1,0 +1,168 @@
+/*
+ * 姓名：刘馨月 | 学号：24001011127 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：烘焙课堂页样式，品牌介绍、数据统计与知识 tab 选项卡
+ */
+
+.liu-about-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.liu-about-tag {
+  color: var(--liu-caramel);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.liu-about-title {
+  margin-top: 10px;
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 1px;
+}
+
+.liu-about-text {
+  margin-top: 16px;
+  color: var(--liu-text-dim);
+  font-size: 14.5px;
+  line-height: 2;
+}
+
+.liu-about-stats {
+  display: flex;
+  gap: 38px;
+  margin-top: 28px;
+}
+
+.liu-about-stat strong {
+  display: block;
+  color: var(--liu-brown);
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.liu-about-stat span {
+  color: var(--liu-text-dim);
+  font-size: 12.5px;
+}
+
+.liu-about-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: 0 24px 48px -28px rgba(80, 50, 25, 0.7);
+}
+
+/* ========== 知识 tabs ========== */
+.liu-tabs {
+  margin-top: 66px;
+}
+
+.liu-tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid rgba(139, 94, 60, 0.2);
+}
+
+.liu-tab-btn {
+  position: relative;
+  padding: 12px 20px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--liu-text-dim);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.liu-tab-btn:hover {
+  color: var(--liu-brown);
+}
+
+.liu-tab-btn.liu-active {
+  color: var(--liu-brown);
+  font-weight: 600;
+  border-bottom-color: var(--liu-caramel);
+}
+
+.liu-tab-panel {
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  padding-top: 26px;
+}
+
+.liu-tab-panel.liu-active {
+  display: grid;
+  animation: liuFadeUp 0.4s ease both;
+}
+
+.liu-tab-card {
+  padding: 24px 24px 22px;
+  border: 1px solid var(--liu-card-border);
+  border-radius: 18px;
+  background: var(--liu-card-bg);
+  box-shadow: var(--liu-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.liu-tab-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 142, 72, 0.45);
+  box-shadow: 0 18px 32px -22px rgba(107, 69, 39, 0.65);
+}
+
+.liu-tab-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.liu-tab-card h3 .liu-icon {
+  color: var(--liu-caramel);
+  font-size: 20px;
+}
+
+.liu-tab-card p {
+  margin-top: 10px;
+  color: var(--liu-text-dim);
+  font-size: 13.8px;
+  line-height: 1.95;
+}
+
+.liu-tab-card ul {
+  margin-top: 10px;
+  padding-left: 18px;
+  color: var(--liu-text-dim);
+  font-size: 13.8px;
+  line-height: 2;
+}
+
+.liu-tab-card li::marker {
+  color: var(--liu-caramel);
+}
+
+@media (max-width: 900px) {
+  .liu-about-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .liu-tab-panel {
+    grid-template-columns: 1fr;
+  }
+}

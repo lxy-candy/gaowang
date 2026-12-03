@@ -1,0 +1,61 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  说明：数据库连接测试页，输入用户名密码验证 MySQL 连接
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 | 麦香面包房</title>
+  <link rel="stylesheet" href="./css/liu_common.css">
+  <link rel="stylesheet" href="./css/liu_database.css">
+</head>
+<body>
+  <canvas id="liuBgCanvas" class="liu-bg-canvas"></canvas>
+  <div class="liu-aurora liu-aurora-a"></div>
+  <div class="liu-aurora liu-aurora-b"></div>
+
+  <main class="liu-main liu-main-narrow">
+    <a class="liu-back" href="./index.html">← 返回首页</a>
+
+    <header class="liu-hero liu-hero-compact">
+      <p class="liu-hero-tag"><span class="liu-hero-dot"></span>系统设置</p>
+      <h1 class="liu-hero-title liu-hero-title-sm">数据库连接</h1>
+      <p class="liu-hero-sub">输入 MySQL 用户名与密码，验证与项目数据库的连接状态</p>
+    </header>
+
+    <section class="liu-card liu-db-card">
+      <form class="liu-db-form" id="liuDbForm" novalidate>
+        <div class="liu-db-field">
+          <label class="liu-db-label" for="liuDbUser">用户名</label>
+          <input class="liu-db-input" id="liuDbUser" name="user" type="text" value="root"
+                 placeholder="请输入数据库用户名" autocomplete="username">
+        </div>
+
+        <div class="liu-db-field">
+          <label class="liu-db-label" for="liuDbPassword">密码</label>
+          <div class="liu-db-password-wrap">
+            <input class="liu-db-input" id="liuDbPassword" name="password" type="password" value="root"
+                   placeholder="请输入数据库密码" autocomplete="current-password">
+            <button class="liu-db-eye" id="liuDbEye" type="button">显示</button>
+          </div>
+        </div>
+
+        <div class="liu-db-actions">
+          <button class="liu-db-submit" id="liuDbSubmit" type="submit">连接数据库</button>
+          <button class="liu-db-reset" id="liuDbReset" type="reset">重置为默认</button>
+        </div>
+      </form>
+
+      <div class="liu-db-result" id="liuDbResult" aria-live="polite">
+        <p class="liu-db-result-text">默认账号为 root / root，点击上方按钮检测数据库连接。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/liu_background.js"></script>
+  <script src="./js/liu_database.js"></script>
+</body>
+</html>
