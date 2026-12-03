@@ -10,6 +10,12 @@ const cors = require('cors');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const liuApiRouter = require('./routes/liu_api_routes');
+const liuDatabaseRouter = require('./routes/liu_database_routes');
+const liuProductRouter = require('./routes/liu_product_routes');
+const liuCategoryRouter = require('./routes/liu_category_routes');
+const liuUserRouter = require('./routes/liu_user_routes');
+const liuAdminRouter = require('./routes/liu_admin_routes');
+const liuAiRouter = require('./routes/liu_ai_routes');
 
 const liuApp = express();
 const liuPort = 1127;
@@ -25,6 +31,12 @@ liuApp.use(express.static(liuFrontendDir));
 
 // 所有接口统一以 /api 为前缀
 liuApp.use('/api', liuApiRouter);
+liuApp.use('/api/database', liuDatabaseRouter);
+liuApp.use('/api/product', liuProductRouter);
+liuApp.use('/api/category', liuCategoryRouter);
+liuApp.use('/api/user', liuUserRouter);
+liuApp.use('/api/admin', liuAdminRouter);
+liuApp.use('/api/ai', liuAiRouter);
 
 // 未匹配到的接口统一返回 404
 liuApp.use((req, res) => {
