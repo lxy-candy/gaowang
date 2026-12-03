@@ -1,0 +1,59 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：面包烘焙网站后台管理员登录页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理员登录 | 麦香烘焙后台</title>
+  <link rel="stylesheet" href="../css/liu_icons.css">
+  <link rel="stylesheet" href="../css/liu_admin.css">
+</head>
+<body class="liu-admin-login-body">
+  <div class="liu-admin-login-decor liu-admin-login-decor-a"></div>
+  <div class="liu-admin-login-decor liu-admin-login-decor-b"></div>
+
+  <main class="liu-admin-login-card">
+    <div class="liu-admin-login-brand">
+      <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+    </div>
+    <h1>麦香烘焙 · 管理后台</h1>
+    <p class="liu-admin-login-sub">请使用管理员账号登录后台系统</p>
+
+    <div class="liu-admin-login-alert" id="liuLoginAlert"></div>
+
+    <form class="liu-admin-login-form" id="liuLoginForm" novalidate>
+      <label class="liu-admin-field">
+        <span>管理员账号</span>
+        <div class="liu-admin-input-wrap">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-user"></use></svg>
+          <input class="liu-admin-input" id="liuLoginUsername" type="text" autocomplete="username" maxlength="20" placeholder="请输入管理员用户名">
+        </div>
+        <em class="liu-admin-field-hint" id="liuLoginUserHint">用户名需为 3-20 位字母、数字或下划线</em>
+      </label>
+
+      <label class="liu-admin-field">
+        <span>登录密码</span>
+        <div class="liu-admin-input-wrap liu-admin-input-wrap-plain">
+          <input class="liu-admin-input" id="liuLoginPassword" type="password" autocomplete="current-password" maxlength="32" placeholder="请输入登录密码">
+        </div>
+        <em class="liu-admin-field-hint" id="liuLoginPassHint">密码长度不少于 6 位</em>
+      </label>
+
+      <button class="liu-admin-btn liu-admin-btn-primary liu-admin-btn-block" id="liuLoginSubmit" type="submit">登 录</button>
+    </form>
+
+    <ul class="liu-admin-login-rules">
+      <li id="liuRuleUsername"><span class="liu-admin-rule-dot"></span>账号格式：3-20 位字母、数字或下划线</li>
+      <li id="liuRulePassword"><span class="liu-admin-rule-dot"></span>密码格式：不少于 6 位字符</li>
+    </ul>
+
+    <p class="liu-admin-login-foot">刘馨月 · 24001011127 · <a href="../index.html">返回前台</a></p>
+  </main>
+
+  <script src="../js/liu_admin_login.js"></script>
+</body>
+</html>

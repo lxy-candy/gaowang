@@ -1,0 +1,126 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：面包烘焙网站后台仪表盘，展示统计数字卡片与 ECharts 图表
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 | 麦香烘焙后台</title>
+  <link rel="stylesheet" href="../css/liu_icons.css">
+  <link rel="stylesheet" href="../css/liu_admin.css">
+</head>
+<body class="liu-admin-body">
+  <aside class="liu-admin-sidebar">
+    <a class="liu-admin-brand" href="index.html">
+      <span class="liu-admin-brand-icon">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+      </span>
+      <span class="liu-admin-brand-text">
+        <strong>麦香烘焙</strong>
+        <small>BAKERY ADMIN</small>
+      </span>
+    </a>
+    <nav class="liu-admin-menu">
+      <a href="index.html" data-liu-menu="index">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-home"></use></svg>仪表盘
+      </a>
+      <a href="product.html" data-liu-menu="product">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-bread"></use></svg>产品管理
+      </a>
+      <a href="category.html" data-liu-menu="category">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-menu"></use></svg>分类管理
+      </a>
+      <a href="user.html" data-liu-menu="user">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-user"></use></svg>用户管理
+      </a>
+      <a class="liu-admin-menu-out" href="../index.html">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-top"></use></svg>返回前台
+      </a>
+    </nav>
+    <div class="liu-admin-sidebar-foot">刘馨月 · 24001011127</div>
+  </aside>
+
+  <div class="liu-admin-shell">
+    <header class="liu-admin-topbar">
+      <div>
+        <h1 class="liu-admin-page-title">仪表盘</h1>
+        <p class="liu-admin-crumb">后台管理 / 运营概览</p>
+      </div>
+      <div class="liu-admin-topbar-right">
+        <span class="liu-admin-user">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-user"></use></svg>
+          <span data-liu-admin-name>管理员</span>
+        </span>
+        <button class="liu-admin-btn liu-admin-btn-ghost" type="button" data-liu-logout>退出登录</button>
+      </div>
+    </header>
+
+    <main class="liu-admin-content">
+      <section class="liu-admin-hero-card">
+        <div>
+          <p class="liu-admin-hero-tag">今日运营概览</p>
+          <h2>欢迎回来，<span id="liuAdminWelcome">管理员</span></h2>
+          <p>这里汇总了面包烘焙网站的产品分类分布与近 7 天用户注册情况。</p>
+        </div>
+        <div class="liu-admin-hero-badge">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+        </div>
+      </section>
+
+      <section class="liu-admin-stat-grid">
+        <article class="liu-admin-stat-card">
+          <div class="liu-admin-stat-icon">
+            <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+          </div>
+          <div>
+            <p class="liu-admin-stat-label">产品总数</p>
+            <strong class="liu-admin-stat-value" id="liuStatProduct">--</strong>
+            <span class="liu-admin-stat-note">全部在售的烘焙产品</span>
+          </div>
+        </article>
+        <article class="liu-admin-stat-card">
+          <div class="liu-admin-stat-icon">
+            <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-menu"></use></svg>
+          </div>
+          <div>
+            <p class="liu-admin-stat-label">分类总数</p>
+            <strong class="liu-admin-stat-value" id="liuStatCategory">--</strong>
+            <span class="liu-admin-stat-note">当前维护的产品分类</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="liu-admin-chart-grid">
+        <article class="liu-admin-panel">
+          <header class="liu-admin-panel-head">
+            <div>
+              <h3>各分类产品数量</h3>
+              <p>按分类排序展示产品分布</p>
+            </div>
+            <span class="liu-admin-panel-tag">柱状图</span>
+          </header>
+          <div class="liu-admin-chart" id="liuCategoryChart"></div>
+        </article>
+
+        <article class="liu-admin-panel">
+          <header class="liu-admin-panel-head">
+            <div>
+              <h3>近 7 天注册用户</h3>
+              <p>统计最近七天新增注册人数</p>
+            </div>
+            <span class="liu-admin-panel-tag">折线图</span>
+          </header>
+          <div class="liu-admin-chart" id="liuRegisterChart"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/liu_admin_common.js"></script>
+  <script src="../js/liu_admin_dashboard.js"></script>
+</body>
+</html>

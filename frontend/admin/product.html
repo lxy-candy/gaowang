@@ -1,0 +1,174 @@
+<!--
+  姓名：刘馨月 | 学号：24001011127 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：后台产品管理页，支持搜索、分页、新增、编辑与删除产品
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品管理 | 麦香烘焙后台</title>
+  <link rel="stylesheet" href="../css/liu_icons.css">
+  <link rel="stylesheet" href="../css/liu_admin.css">
+</head>
+<body class="liu-admin-body">
+  <aside class="liu-admin-sidebar">
+    <a class="liu-admin-brand" href="index.html">
+      <span class="liu-admin-brand-icon">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-bread"></use></svg>
+      </span>
+      <span class="liu-admin-brand-text">
+        <strong>麦香烘焙</strong>
+        <small>BAKERY ADMIN</small>
+      </span>
+    </a>
+    <nav class="liu-admin-menu">
+      <a href="index.html" data-liu-menu="index">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-home"></use></svg>仪表盘
+      </a>
+      <a href="product.html" data-liu-menu="product">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-bread"></use></svg>产品管理
+      </a>
+      <a href="category.html" data-liu-menu="category">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-menu"></use></svg>分类管理
+      </a>
+      <a href="user.html" data-liu-menu="user">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-user"></use></svg>用户管理
+      </a>
+      <a class="liu-admin-menu-out" href="../index.html">
+        <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-top"></use></svg>返回前台
+      </a>
+    </nav>
+    <div class="liu-admin-sidebar-foot">刘馨月 · 24001011127</div>
+  </aside>
+
+  <div class="liu-admin-shell">
+    <header class="liu-admin-topbar">
+      <div>
+        <h1 class="liu-admin-page-title">产品管理</h1>
+        <p class="liu-admin-crumb">后台管理 / 产品列表</p>
+      </div>
+      <div class="liu-admin-topbar-right">
+        <span class="liu-admin-user">
+          <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-user"></use></svg>
+          <span data-liu-admin-name>管理员</span>
+        </span>
+        <button class="liu-admin-btn liu-admin-btn-ghost" type="button" data-liu-logout>退出登录</button>
+      </div>
+    </header>
+
+    <main class="liu-admin-content">
+      <section class="liu-admin-panel">
+        <header class="liu-admin-panel-head">
+          <div>
+            <h3>产品列表</h3>
+            <p>维护面包烘焙网站的全部产品信息</p>
+          </div>
+          <button class="liu-admin-btn liu-admin-btn-primary" id="liuProductAddBtn" type="button">
+            <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-star"></use></svg>新增产品
+          </button>
+        </header>
+
+        <div class="liu-admin-toolbar">
+          <div class="liu-admin-search">
+            <svg class="liu-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../fonts/liu-icons.svg#liu-icon-search"></use></svg>
+            <input class="liu-admin-input" id="liuProductKw" type="text" maxlength="40" placeholder="输入产品名称搜索">
+          </div>
+          <button class="liu-admin-btn liu-admin-btn-primary" id="liuProductSearchBtn" type="button">搜索</button>
+          <button class="liu-admin-btn liu-admin-btn-ghost" id="liuProductResetBtn" type="button">重置</button>
+        </div>
+
+        <div class="liu-admin-table-wrap">
+          <table class="liu-admin-table">
+            <thead>
+              <tr>
+                <th style="width:64px">ID</th>
+                <th style="width:92px">封面</th>
+                <th>名称</th>
+                <th style="width:112px">分类</th>
+                <th style="width:94px">价格</th>
+                <th style="width:86px">是否新品</th>
+                <th style="width:170px">创建时间</th>
+                <th style="width:132px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="liuProductTbody">
+              <tr><td colspan="8" class="liu-admin-empty">正在加载产品数据…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="liu-admin-pager">
+          <span class="liu-admin-pager-info" id="liuProductPageInfo">共 0 条</span>
+          <div class="liu-admin-pager-ctrl">
+            <button class="liu-admin-page-btn" id="liuProductPrev" type="button">上一页</button>
+            <div class="liu-admin-page-nums" id="liuProductNums"></div>
+            <button class="liu-admin-page-btn" id="liuProductNext" type="button">下一页</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="liu-admin-mask" id="liuProductMask">
+    <div class="liu-admin-modal" role="dialog" aria-modal="true" aria-labelledby="liuProductModalTitle">
+      <header class="liu-admin-modal-head">
+        <div>
+          <h3 id="liuProductModalTitle">新增产品</h3>
+          <p>带 * 的字段为必填项</p>
+        </div>
+        <button class="liu-admin-modal-close" id="liuProductModalClose" type="button" aria-label="关闭">×</button>
+      </header>
+
+      <form class="liu-admin-form" id="liuProductForm" novalidate>
+        <div class="liu-admin-form-grid">
+          <label class="liu-admin-field">
+            <span>产品名称 *</span>
+            <input class="liu-admin-input" id="liuFormName" type="text" maxlength="60" placeholder="如：全麦软欧包">
+          </label>
+          <label class="liu-admin-field">
+            <span>价格（元）*</span>
+            <input class="liu-admin-input" id="liuFormPrice" type="number" min="0" step="0.01" placeholder="如：18.00">
+          </label>
+          <label class="liu-admin-field">
+            <span>所属分类</span>
+            <select class="liu-admin-select" id="liuFormCategory">
+              <option value="">未分类</option>
+            </select>
+          </label>
+          <label class="liu-admin-field">
+            <span>封面图片路径</span>
+            <input class="liu-admin-input" id="liuFormCover" type="text" maxlength="120" placeholder="如：images/product-1.jpg">
+          </label>
+          <label class="liu-admin-field">
+            <span>原料</span>
+            <input class="liu-admin-input" id="liuFormMaterial" type="text" maxlength="120" placeholder="如：高筋面粉、黄油、牛奶">
+          </label>
+          <label class="liu-admin-field">
+            <span>烘烤参数</span>
+            <input class="liu-admin-input" id="liuFormBake" type="text" maxlength="80" placeholder="如：上火 190℃ / 18 分钟">
+          </label>
+          <label class="liu-admin-field liu-admin-field-full">
+            <span>产品描述</span>
+            <textarea class="liu-admin-textarea" id="liuFormDesc" rows="3" maxlength="300" placeholder="简要描述产品口感与特色"></textarea>
+          </label>
+          <label class="liu-admin-switch liu-admin-field-full">
+            <input type="checkbox" id="liuFormIsNew">
+            <span class="liu-admin-switch-track"></span>
+            <span class="liu-admin-switch-text">标记为新品</span>
+          </label>
+        </div>
+
+        <footer class="liu-admin-modal-foot">
+          <button class="liu-admin-btn liu-admin-btn-ghost" id="liuProductCancelBtn" type="button">取消</button>
+          <button class="liu-admin-btn liu-admin-btn-primary" id="liuProductSubmitBtn" type="submit">保存</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/liu_admin_common.js"></script>
+  <script src="../js/liu_admin_product.js"></script>
+</body>
+</html>
