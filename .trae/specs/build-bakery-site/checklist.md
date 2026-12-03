@@ -1,0 +1,28 @@
+# Checklist
+
+- [ ] 前台 8 个页面齐全（index / list / detail / login / register / profile / search / about），每页含页头、主体、页脚与 viewport
+- [ ] 所有页面统一引用公共 CSS，PC 端布局无错位，风格统一
+- [ ] 详情页通过 `URLSearchParams` 解析 URL 上的 id 加载数据，详情内容多于列表项
+- [ ] 前台接口 ≥5 个且包含列表、详情、搜索，响应格式统一为 `{ code, msg, data }`
+- [ ] 列表接口返回分页 total/list，搜索支持关键词过滤
+- [ ] 登录注册页具备正则校验，密码加密存储（bcrypt），登录态刷新可保持
+- [ ] 后台管理 3 个实体（产品/分类/用户）均具备列表、搜索、分页、新增、编辑、删除
+- [ ] 未登录访问管理接口返回 `code: 401`，后台页面自动跳转登录页
+- [ ] 仪表盘两张 ECharts 图表由统计接口真实数据驱动，新增数据后数值变化
+- [ ] 个人中心页包含「管理后台」入口，并展示 `/admin/index.html` 地址可跳转
+- [ ] AI 烘焙配方助手弹窗可提交问题，loading 正常，返回配方三段内容；按钮防抖生效
+- [ ] AI 密钥仅存 `backend/.env`，前端源码中检索不到密钥
+- [ ] 推荐算法实现类别 +5、收藏 +8、时间衰减 +3/+1，详情页排除当前产品，取前 4 条
+- [ ] JavaScript 效果 ≥6 个（轮播、tab、搜索过滤/分页、滚动监听、本地存储、表单校验）
+- [ ] 动画 ≥3 处，覆盖 transition、@keyframes、canvas
+- [ ] 图片、图标字体、ECharts 全部本地，全局无 CDN 外链，无 Vue/React/jQuery/Bootstrap
+- [ ] iconfont 或本地自定义图标使用 ≥3 处
+- [ ] 所有 CSS 类名、JS 变量/函数、数据表名以 `liu_` 开头
+- [ ] 每个文件头注释含姓名、学号、时间
+- [ ] 根目录存在 `AGENTS.md` 与 `README.md`，README 含运行步骤
+- [ ] `lxy_prompt.md` 提示词记录 ≥10 条，仅追加不覆盖
+- [ ] `backend/liu_interface.md` 每个接口含路径、方法、请求参数与响应示例
+- [ ] `backend/liu_database.md` 可据此完整重建数据库，每表 ≥8 条测试数据
+- [ ] 数据库中存有 bcrypt 加密的管理员账号，可登录后台
+- [ ] `database.html` 保留且可独立测试数据库连接，未出现在前台导航中
+- [ ] 项目提交中不含 node_modules 与 .env，git 提交按功能拆分

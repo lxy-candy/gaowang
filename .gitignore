@@ -12,3 +12,6 @@ npm-debug.log*
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# 工具临时产物
+.trae-html-share-packages/

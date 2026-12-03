@@ -1,21 +1,22 @@
 # AGENTS.md
 
-本项目的开发规则，所有代码与文件必须严格遵守。
+本项目（面包烘焙网站，PC 端）的开发规则，所有代码与文件必须严格遵守。
 
 ## 项目结构与技术栈
 
 - 前端：`frontend/` 目录
-  - 原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接（supabase 和 echarts 可以用）
+  - 原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接（ECharts、Swiper 允许，但必须下载到本地引用）
   - 目录结构：`frontend/` 下建 `css/`、`js/`、`fonts/`、`images/` 子目录；
-    `fonts/` 存放 iconfont 图标文件（如果有）
+    `fonts/` 存放 iconfont / 本地图标文件
 - 后端：`backend/` 目录，Node.js + Express，RESTful + MVC 风格，
   所有接口以 `/api/` 为前缀，端口固定为 1127
   并以 `express.static` 托管 `frontend/` 目录
   后端支持所有跨域访问。
 - 后端依赖安装：优先 `cnpm i 包名`；失败或超时则使用 `npm i 包名`
 - 数据库：MySQL（用户名、密码等凭据见下条）
-- 数据库凭据写入 `backend/.env`（变量名：`DB_USER`、`DB_PASSWORD`、
-  `DB_HOST`、`DB_NAME`），不得出现在代码或 AGENTS.md 中；
+- 数据库凭据与大模型密钥写入 `backend/.env`（数据库变量：`DB_USER`、
+  `DB_PASSWORD`、`DB_HOST`、`DB_NAME`；大模型变量：`JWT_SECRET`、`AI_API_KEY`、
+  `AI_BASE_URL`、`AI_MODEL`），不得出现在代码或 AGENTS.md 中；
   `.env` 同时加入 `.gitignore`
 - 根据后端的要求自行建立和修改数据库表，每张表建立后，插入至少 8 条有真实业务意义的测试数据
 
@@ -44,5 +45,13 @@
 
 - 服务器返回的数据和错误信息输出到浏览器控制台（`console.log` /
   `console.error`）
-- 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；
+- 新建 HTML 页面后，在页面导航中追加超链接入口；
   文件名包含 `detail` 的页面除外
+
+## 项目页面
+
+- 前台 8 页：`index.html`、`list.html`、`detail.html`、`login.html`、
+  `register.html`、`profile.html`、`search.html`、`about.html`
+- 后台 5 页：`admin/login.html`、`admin/index.html`、`admin/product.html`、
+  `admin/category.html`、`admin/user.html`
+- `database.html` 为数据库连接自检工具页，不纳入前台导航
