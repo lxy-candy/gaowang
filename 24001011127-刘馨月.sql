@@ -98,7 +98,7 @@ CREATE TABLE `liu_user` (
 
 LOCK TABLES `liu_user` WRITE;
 /*!40000 ALTER TABLE `liu_user` DISABLE KEYS */;
-INSERT INTO `liu_user` VALUES (1,'admin','$2b$10$cBjvxhitschjBOp5LRzW4.m0qgmauyNmR9Kw7u6TWoOG9Rlc8dFfq','admin@liubake.com','admin','2026-11-20 09:00:00'),(2,'xiaoming','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','xiaoming@163.com','user','2026-11-27 09:12:00'),(3,'liuxinyue','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','liuxinyue@qq.com','user','2026-11-27 14:26:00'),(4,'zhangwei','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','zhangwei@126.com','user','2026-11-28 10:05:00'),(5,'wangfang','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','wangfang@163.com','user','2026-11-29 16:48:00'),(6,'chenjing','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','chenjing@gmail.com','user','2026-12-01 11:30:00'),(7,'sunhao','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','sunhao@qq.com','user','2026-12-02 14:12:00'),(8,'liyang','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','liyang@126.com','user','2026-12-02 19:55:00');
+INSERT INTO `liu_user` VALUES (1,'lxy24001011127','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','admin@liubake.com','admin','2026-11-20 09:00:00'),(2,'24001011127','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','xiaoming@163.com','user','2026-11-27 09:12:00'),(3,'liuxinyue','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','liuxinyue@qq.com','user','2026-11-27 14:26:00'),(4,'zhangwei','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','zhangwei@126.com','user','2026-11-28 10:05:00'),(5,'wangfang','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','wangfang@163.com','user','2026-11-29 16:48:00'),(6,'chenjing','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','chenjing@gmail.com','user','2026-12-01 11:30:00'),(7,'sunhao','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','sunhao@qq.com','user','2026-12-02 14:12:00'),(8,'liyang','$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS','liyang@126.com','user','2026-12-02 19:55:00');
 /*!40000 ALTER TABLE `liu_user` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -111,4 +111,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-03 17:22:13
+-- Dump completed on 2026-12-07 16:11:43

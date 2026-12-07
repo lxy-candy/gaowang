@@ -132,3 +132,26 @@ ORDER BY c.sort ASC, c.id ASC;
 预期结果：`category_count=8`、`product_count=10`、`user_count=8`。
 
 ---
+
+## 7. 修改普通测试用户登录名（执行时间：2026-12-07 11:05）
+
+说明：将 id=2 的普通用户登录名由 `xiaoming` 改为学号 `24001011127`，密码仍为 `123456`（bcrypt 哈希不变）。
+
+```sql
+UPDATE liu_user SET username = '24001011127' WHERE id = 2;
+```
+
+---
+
+## 8. 修改管理员账号（执行时间：2026-12-07 11:20）
+
+说明：将 id=1 的管理员用户名改为 `lxy24001011127`，密码改为 `123456`（复用 bcrypt 哈希，role 仍为 admin）。
+
+```sql
+UPDATE liu_user
+SET username = 'lxy24001011127',
+    password = '$2b$10$lR3j1x3dsaUovfH11hymTuliBNwHcmeuYT7ScI5JjJRa5F1oWuTaS'
+WHERE id = 1;
+```
+
+---
