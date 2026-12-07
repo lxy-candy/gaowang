@@ -110,3 +110,9 @@
 ## 2026-12-03 17:38 | 大模型：DeepSeek-V4.1-Flash
 
 完成 AI 烘焙配方助手与收尾工作：后端新增 POST /api/ai/bakeassistant 代理接口，密钥只放 backend/.env（AI_API_KEY / AI_BASE_URL / AI_MODEL），采用 OpenAI 兼容协议，系统提示词要求按「食材配料 / 烘烤参数 / 烘焙避坑贴士」三段输出，未配置密钥时返回非 0 code 且不崩溃；前端 detail.html 弹窗中增加按钮防抖、补充提问输入框、loading 状态、结果渲染与友好错误提示；最后导出数据库 SQL 到根目录（文件名学号-姓名.sql），核对接口文档与数据库文档，补齐提示词记录到 10 条以上，全局自查无 CDN、无 node_modules、文件头注释齐全，并按功能分多次 git commit 提交。
+
+---
+
+## 2026-12-07 10:20 | 大模型：DeepSeek-V4.1-Flash
+
+更新 readme：补充功能亮点（前台 8 页、后台 CRUD、ECharts 仪表盘、AI 助手、推荐算法、6 个 JS 效果、3 类动画、本地化资源与 liu_ 前缀），目录结构加入数据库导出 SQL 与项目说明文件，本地运行步骤补充 SQL 一键导入、.env 配置说明、database.html 自检入口与后台登录地址。
